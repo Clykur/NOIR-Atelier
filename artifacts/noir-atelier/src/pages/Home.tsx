@@ -28,8 +28,10 @@ function AnimatedSection({ children, className = "" }: { children: React.ReactNo
   );
 }
 
-const featuredProducts = products.filter(p => p.tag).slice(0, 4);
-const newArrivals = products.filter(p => p.tag === "New").slice(0, 3);
+// New arrivals = tagged "New", up to 4
+const newArrivals = products.filter((p) => p.tag === "New").slice(0, 4);
+// Bestsellers / Limited
+const featuredProducts = products.filter((p) => p.tag === "Bestseller" || p.tag === "Limited").slice(0, 4);
 
 const testimonials = [
   { quote: "The craftsmanship is extraordinary. Nothing I've worn comes close.", author: "Alexandre D.", title: "Paris" },
@@ -41,7 +43,7 @@ const Footer = () => (
   <footer className="py-14 md:py-20 border-t border-border/20">
     <div className="container mx-auto px-6 md:px-12">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
-        <div className="max-w-xs">
+        <div>
           <p className="font-sans text-xl font-bold tracking-[0.25em] uppercase mb-1">
             NOIR <span className="text-primary">✦</span> ATELIER
           </p>
@@ -67,7 +69,7 @@ export default function Home() {
   return (
     <div className="bg-background text-foreground min-h-screen overflow-x-hidden">
 
-      {/* HERO */}
+      {/* ── 1. HERO ── */}
       <section className="relative h-screen flex flex-col justify-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <motion.img
@@ -79,90 +81,54 @@ export default function Home() {
             transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
             style={{ filter: "brightness(0.42)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/88 via-background/40 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         </div>
 
-        {/* Vertical accent text */}
+        {/* Vertical accent text — right edge */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 z-10 hidden lg:flex flex-col items-center gap-4">
           <div className="h-20 w-px bg-primary/40" />
-          <p className="text-[10px] uppercase tracking-[0.4em] text-primary/70" style={{ writingMode: "vertical-rl" }}>
-            SS 2025 Collection
-          </p>
+          <p className="text-[10px] uppercase tracking-[0.4em] text-primary/70" style={{ writingMode: "vertical-rl" }}>SS 2025 Collection</p>
           <div className="h-20 w-px bg-primary/40" />
         </div>
 
         <div className="relative z-10 container mx-auto px-6 md:px-12 pb-20 md:pb-32">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}>
             <div className="flex items-center gap-3 mb-8">
-              <motion.div
-                className="h-px bg-primary"
-                initial={{ width: 0 }}
-                animate={{ width: 40 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              />
+              <motion.div className="h-px bg-primary" initial={{ width: 0 }} animate={{ width: 40 }} transition={{ duration: 0.8, delay: 0.7 }} />
               <span className="text-primary text-[10px] uppercase tracking-[0.4em]">Maison NOIR Atelier</span>
             </div>
 
             <div className="overflow-hidden mb-3">
-              <motion.h1
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
-                className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-light italic leading-none"
-              >
+              <motion.h1 initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
+                className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-light italic leading-none">
                 More than
               </motion.h1>
             </div>
             <div className="overflow-hidden mb-5">
-              <motion.h1
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.6 }}
-                className="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight uppercase leading-none"
-              >
+              <motion.h1 initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.65 }}
+                className="font-sans text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight uppercase leading-none">
                 Clothing.
               </motion.h1>
             </div>
             <div className="overflow-hidden mb-10">
-              <motion.p
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.75 }}
-                className="font-serif text-2xl md:text-3xl italic text-primary/80"
-              >
+              <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.8 }}
+                className="font-serif text-2xl md:text-3xl italic text-primary/80">
                 A declaration.
               </motion.p>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1 }}
-              className="flex flex-col sm:flex-row gap-4 items-start"
-            >
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.05 }}
+              className="flex flex-col sm:flex-row gap-4 items-start">
               <Link href="/shop">
-                <motion.span
-                  className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-xs uppercase tracking-[0.2em] cursor-pointer"
-                  whileHover={{ gap: "18px", backgroundColor: "hsl(348 68% 38%)" }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  Explore Collection
-                  <ArrowRight className="w-3.5 h-3.5" />
+                <motion.span className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 text-xs uppercase tracking-[0.2em] cursor-pointer"
+                  whileHover={{ gap: "20px", backgroundColor: "hsl(348 68% 38%)" }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
+                  Explore Collection <ArrowRight className="w-3.5 h-3.5" />
                 </motion.span>
               </Link>
               <Link href="/about">
-                <motion.span
-                  className="inline-flex items-center gap-2 px-8 py-4 text-xs uppercase tracking-[0.2em] border border-foreground/20 cursor-pointer"
-                  whileHover={{ borderColor: "hsl(348 68% 45%)", color: "hsl(348 68% 60%)" }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ duration: 0.2 }}
-                >
+                <motion.span className="inline-flex items-center gap-2 px-8 py-4 text-xs uppercase tracking-[0.2em] border border-foreground/20 cursor-pointer"
+                  whileHover={{ borderColor: "hsl(348 68% 45%)", color: "hsl(348 68% 65%)" }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
                   Our Maison
                 </motion.span>
               </Link>
@@ -170,12 +136,8 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.9, duration: 0.8 }}
-        >
+        <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9, duration: 0.8 }}>
           <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground">Scroll</span>
           <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
             <ChevronDown className="w-4 h-4 text-primary" />
@@ -183,22 +145,59 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* MARQUEE BAND */}
+      {/* ── 2. MARQUEE BAND ── */}
       <div className="bg-primary py-3 overflow-hidden">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-          className="flex gap-12 whitespace-nowrap"
-        >
+        <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          className="flex gap-12 whitespace-nowrap">
           {Array.from({ length: 14 }).map((_, i) => (
             <span key={i} className="text-primary-foreground text-xs uppercase tracking-[0.3em] flex items-center gap-6">
-              NOIR ATELIER <Diamond className="w-2.5 h-2.5 inline fill-primary-foreground" /> SS 2025 <Diamond className="w-2.5 h-2.5 inline fill-primary-foreground" /> Limited Edition
+              NOIR ATELIER <Diamond className="w-2.5 h-2.5 inline fill-primary-foreground" /> SS 2025 <Diamond className="w-2.5 h-2.5 inline fill-primary-foreground" /> New Arrivals
             </span>
           ))}
         </motion.div>
       </div>
 
-      {/* PHILOSOPHY */}
+      {/* ── 3. NEW ARRIVALS (top position) ── */}
+      <section className="py-20 md:py-28 border-b border-border/20">
+        <div className="container mx-auto px-6 md:px-12">
+          <AnimatedSection>
+            <motion.div variants={fadeUp} className="flex items-end justify-between mb-14">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-px bg-primary" />
+                  <span className="text-primary text-[10px] uppercase tracking-[0.4em]">Just Dropped</span>
+                </div>
+                <h2 className="font-serif text-4xl md:text-5xl italic font-light">
+                  New{" "}
+                  <span className="font-sans font-bold not-italic uppercase text-2xl md:text-3xl align-middle">Arrivals</span>
+                </h2>
+              </div>
+              <Link href="/shop">
+                <motion.span className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground cursor-pointer"
+                  whileHover={{ color: "hsl(348 68% 55%)", gap: "14px" }} transition={{ duration: 0.2 }}>
+                  Shop All <ArrowRight className="w-3.5 h-3.5" />
+                </motion.span>
+              </Link>
+            </motion.div>
+          </AnimatedSection>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10">
+            {newArrivals.map((product, i) => (
+              <ProductCard key={product.id} product={product} index={i} variant="featured" />
+            ))}
+          </div>
+
+          <div className="mt-10 text-center md:hidden">
+            <Link href="/shop">
+              <motion.span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] bg-primary text-primary-foreground px-6 py-3 cursor-pointer" whileTap={{ scale: 0.97 }}>
+                Shop All New <ArrowRight className="w-3.5 h-3.5" />
+              </motion.span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. PHILOSOPHY ── */}
       <section className="py-24 md:py-40">
         <div className="container mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -210,16 +209,12 @@ export default function Home() {
                     alt="Philosophy"
                     className="w-full h-full object-cover"
                     style={{ filter: "contrast(1.08) brightness(0.85)" }}
-                    whileHover={{ scale: 1.03, filter: "contrast(1.1) brightness(0.8)" }}
+                    whileHover={{ scale: 1.04, filter: "contrast(1.1) brightness(0.78)" }}
                     transition={{ duration: 0.7 }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent pointer-events-none" />
                 </div>
-                <motion.div
-                  className="absolute -right-4 md:-right-8 bottom-12 bg-primary px-5 py-3"
-                  whileHover={{ x: 4 }}
-                  transition={{ duration: 0.3 }}
-                >
+                <motion.div className="absolute -right-4 md:-right-8 bottom-12 bg-primary px-5 py-3" whileHover={{ x: 5 }} transition={{ duration: 0.3 }}>
                   <p className="text-primary-foreground text-xs uppercase tracking-[0.3em]">Since 2019</p>
                 </motion.div>
                 <div className="absolute -bottom-5 -left-5 w-20 h-20 border border-primary/30" />
@@ -238,25 +233,15 @@ export default function Home() {
                   <span className="font-sans font-bold not-italic uppercase text-3xl md:text-4xl">over impulse.</span>
                 </h2>
                 <p className="text-muted-foreground leading-relaxed text-base md:text-lg mb-6 max-w-lg">
-                  This is not fast fashion. Every piece is designed with intention — minimal, timeless, and built to last.
-                  We create for those who understand that the most powerful statement is a quiet one.
+                  This is not fast fashion. Every piece is designed with intention — minimal, timeless, and built to last. We create for those who understand that the most powerful statement is a quiet one.
                 </p>
-                <p className="text-muted-foreground leading-relaxed text-sm mb-10 max-w-lg border-l-2 border-primary/40 pl-4 italic">
+                <p className="text-muted-foreground text-sm mb-10 max-w-lg border-l-2 border-primary/40 pl-4 italic leading-relaxed">
                   "From first sketch to final stitch, we refuse to compromise."
                 </p>
                 <Link href="/about">
-                  <motion.span
-                    className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-foreground cursor-pointer group"
-                    whileHover={{ gap: "16px" }}
-                  >
-                    Discover our story
-                    <motion.span
-                      animate={{}}
-                      whileHover={{ x: 4 }}
-                      className="text-primary"
-                    >
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </motion.span>
+                  <motion.span className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-foreground cursor-pointer"
+                    whileHover={{ gap: "18px", color: "hsl(348 68% 60%)" }} transition={{ duration: 0.25 }}>
+                    Discover our story <ArrowRight className="w-3.5 h-3.5" />
                   </motion.span>
                 </Link>
               </motion.div>
@@ -265,7 +250,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED COLLECTION */}
+      {/* ── 5. FEATURED (Bestsellers & Limited) ── */}
       <section className="py-16 md:py-24 border-t border-border/20">
         <div className="container mx-auto px-6 md:px-12">
           <AnimatedSection>
@@ -273,18 +258,16 @@ export default function Home() {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-px bg-primary" />
-                  <span className="text-primary text-[10px] uppercase tracking-[0.4em]">Curated</span>
+                  <span className="text-primary text-[10px] uppercase tracking-[0.4em]">Curated Essentials</span>
                 </div>
                 <h2 className="font-serif text-4xl md:text-5xl italic font-light">
-                  The <span className="font-sans font-bold not-italic uppercase text-2xl md:text-3xl align-middle">Collection</span>
+                  The{" "}
+                  <span className="font-sans font-bold not-italic uppercase text-2xl md:text-3xl align-middle">Collection</span>
                 </h2>
               </div>
               <Link href="/shop">
-                <motion.span
-                  className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground cursor-pointer"
-                  whileHover={{ color: "hsl(348 68% 55%)", gap: "12px" }}
-                  transition={{ duration: 0.2 }}
-                >
+                <motion.span className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground cursor-pointer"
+                  whileHover={{ color: "hsl(348 68% 55%)", gap: "14px" }} transition={{ duration: 0.2 }}>
                   View All <ArrowRight className="w-3.5 h-3.5" />
                 </motion.span>
               </Link>
@@ -299,10 +282,7 @@ export default function Home() {
 
           <div className="mt-12 text-center md:hidden">
             <Link href="/shop">
-              <motion.span
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] bg-primary text-primary-foreground px-6 py-3 cursor-pointer"
-                whileTap={{ scale: 0.97 }}
-              >
+              <motion.span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] bg-primary text-primary-foreground px-6 py-3 cursor-pointer" whileTap={{ scale: 0.97 }}>
                 View All <ArrowRight className="w-3.5 h-3.5" />
               </motion.span>
             </Link>
@@ -310,21 +290,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FULL-BLEED RED EDITORIAL */}
-      <section className="relative min-h-[75vh] overflow-hidden flex items-center">
+      {/* ── 6. EDITORIAL BANNER ── */}
+      <section className="relative min-h-[70vh] overflow-hidden flex items-center">
         <div className="absolute inset-0">
           <motion.img
             src="https://images.pexels.com/photos/842811/pexels-photo-842811.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Editorial"
             className="w-full h-full object-cover"
-            initial={{ scale: 1.05 }}
+            initial={{ scale: 1.06 }}
             whileInView={{ scale: 1 }}
-            transition={{ duration: 1.2 }}
-            style={{ filter: "brightness(0.3) saturate(0.6)" }}
+            transition={{ duration: 1.4 }}
+            style={{ filter: "brightness(0.28) saturate(0.55)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-l from-primary/25 via-background/60 to-background/92" />
+          <div className="absolute inset-0 bg-gradient-to-l from-primary/20 via-background/60 to-background/92" />
         </div>
-
         <AnimatedSection className="relative z-10 container mx-auto px-6 md:px-12">
           <motion.div variants={fadeUp} className="max-w-2xl">
             <div className="flex items-center gap-3 mb-8">
@@ -332,65 +311,22 @@ export default function Home() {
               <span className="text-primary text-[10px] uppercase tracking-[0.4em]">The Atelier Standard</span>
             </div>
             <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl italic font-light leading-tight mb-8">
-              Designed for
-              <br />
-              <span className="text-primary">the deliberate.</span>
+              Designed for<br /><span className="text-primary">the deliberate.</span>
             </h2>
             <p className="text-muted-foreground text-base md:text-lg mb-10 max-w-md leading-relaxed">
               Every season, fewer pieces. More intention. The opposite of everything fashion has become.
             </p>
             <Link href="/shop">
-              <motion.span
-                className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-10 py-4 text-xs uppercase tracking-[0.25em] cursor-pointer"
-                whileHover={{ gap: "20px", backgroundColor: "hsl(348 68% 38%)" }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.2 }}
-              >
-                Shop the Edit
-                <ArrowRight className="w-3.5 h-3.5" />
+              <motion.span className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-10 py-4 text-xs uppercase tracking-[0.25em] cursor-pointer"
+                whileHover={{ gap: "22px", backgroundColor: "hsl(348 68% 38%)" }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
+                Shop the Edit <ArrowRight className="w-3.5 h-3.5" />
               </motion.span>
             </Link>
           </motion.div>
         </AnimatedSection>
       </section>
 
-      {/* NEW ARRIVALS */}
-      {newArrivals.length > 0 && (
-        <section className="py-20 md:py-28 border-t border-border/20">
-          <div className="container mx-auto px-6 md:px-12">
-            <AnimatedSection>
-              <motion.div variants={fadeUp} className="flex items-end justify-between mb-14">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-px bg-primary" />
-                    <span className="text-primary text-[10px] uppercase tracking-[0.4em]">Just Arrived</span>
-                  </div>
-                  <h2 className="font-serif text-4xl md:text-5xl italic font-light">
-                    New <span className="font-sans font-bold not-italic uppercase text-2xl md:text-3xl align-middle">Arrivals</span>
-                  </h2>
-                </div>
-                <Link href="/shop">
-                  <motion.span
-                    className="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground cursor-pointer"
-                    whileHover={{ color: "hsl(348 68% 55%)", gap: "12px" }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    See All New <ArrowRight className="w-3.5 h-3.5" />
-                  </motion.span>
-                </Link>
-              </motion.div>
-            </AnimatedSection>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10">
-              {newArrivals.map((product, i) => (
-                <ProductCard key={product.id} product={product} index={i} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* TESTIMONIALS */}
+      {/* ── 7. TESTIMONIALS ── */}
       <section className="py-24 md:py-36 bg-card/20 border-t border-border/20">
         <div className="container mx-auto px-6 md:px-12">
           <AnimatedSection>
@@ -407,24 +343,16 @@ export default function Home() {
           <AnimatedSection>
             <motion.div variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-0 divide-y md:divide-y-0 md:divide-x divide-border/30">
               {testimonials.map((t, i) => (
-                <motion.div
-                  key={i}
-                  variants={fadeUp}
-                  className="text-center px-6 md:px-10 py-10 group"
+                <motion.div key={i} variants={fadeUp}
+                  className="text-center px-6 md:px-10 py-10 cursor-default"
                   whileHover={{ backgroundColor: "hsl(348 68% 45% / 0.04)" }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <motion.p
-                    className="text-primary font-serif text-5xl italic leading-none mb-6"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.3 }}
-                  >"</motion.p>
+                  transition={{ duration: 0.3 }}>
+                  <motion.p className="text-primary font-serif text-5xl italic leading-none mb-6"
+                    whileHover={{ scale: 1.12 }} transition={{ duration: 0.3 }}>
+                    "
+                  </motion.p>
                   <p className="text-base md:text-lg font-light text-foreground/85 leading-relaxed mb-8 italic font-serif">{t.quote}</p>
-                  <motion.div
-                    className="w-6 h-px bg-primary mx-auto mb-4"
-                    whileHover={{ width: 40 }}
-                    transition={{ duration: 0.3 }}
-                  />
+                  <motion.div className="w-6 h-px bg-primary mx-auto mb-4" whileHover={{ width: 44 }} transition={{ duration: 0.3 }} />
                   <p className="text-xs uppercase tracking-[0.3em] text-foreground font-medium">{t.author}</p>
                   <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-1">{t.title}</p>
                 </motion.div>
@@ -434,7 +362,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
+      {/* ── 8. NEWSLETTER ── */}
       <section className="relative overflow-hidden">
         <div className="bg-primary py-20 md:py-28">
           <div className="container mx-auto px-6 md:px-12 text-center">
@@ -453,12 +381,9 @@ export default function Home() {
                     placeholder="your@email.com"
                     className="flex-1 bg-primary-foreground/10 border border-primary-foreground/30 px-5 py-4 text-sm text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-primary-foreground/60 transition-colors"
                   />
-                  <motion.button
-                    type="submit"
+                  <motion.button type="submit"
                     className="bg-primary-foreground text-primary px-8 py-4 text-xs uppercase tracking-[0.25em] font-bold"
-                    whileHover={{ backgroundColor: "hsl(30 10% 90%)" }}
-                    whileTap={{ scale: 0.97 }}
-                  >
+                    whileHover={{ backgroundColor: "hsl(30 10% 90%)" }} whileTap={{ scale: 0.97 }}>
                     Join
                   </motion.button>
                 </form>
