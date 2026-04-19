@@ -1,99 +1,162 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
-import { motion, useInView } from "framer-motion";
-import { SlidersHorizontal, X, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { SlidersHorizontal, X, ArrowRight, ChevronDown } from "lucide-react";
 import { products, Product } from "@/lib/data";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
-};
 
 const CATEGORIES = ["All", "Outerwear", "Tops", "Bottoms"];
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+
+const Footer = () => (
+  <footer className="py-12 border-t border-border/20 mt-10">
+    <div className="container mx-auto px-6 md:px-12">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <p className="font-sans text-lg font-bold tracking-[0.25em] uppercase">
+          NOIR <span className="text-primary">✦</span> ATELIER
+        </p>
+        <nav className="flex gap-8">
+          <Link href="/shop"><span className="text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors cursor-pointer">Collection</span></Link>
+          <Link href="/about"><span className="text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors cursor-pointer">Maison</span></Link>
+        </nav>
+      </div>
+      <div className="mt-6 pt-6 border-t border-border/20">
+        <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} NOIR Atelier.</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [priceMax, setPriceMax] = useState(500);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
+  const [sortBy, setSortBy] = useState<"default" | "price-asc" | "price-desc">("default");
 
-  const filtered = products.filter((p: Product) => {
-    const catMatch = selectedCategory === "All" || p.category === selectedCategory;
-    const sizeMatch = !selectedSize || p.sizes.includes(selectedSize);
-    const priceMatch = p.price <= priceMax;
-    return catMatch && sizeMatch && priceMatch;
-  });
+  const filtered = products
+    .filter((p: Product) => {
+      const catMatch = selectedCategory === "All" || p.category === selectedCategory;
+      const sizeMatch = !selectedSize || p.sizes.includes(selectedSize);
+      const priceMatch = p.price <= priceMax;
+      return catMatch && sizeMatch && priceMatch;
+    })
+    .sort((a, b) => {
+      if (sortBy === "price-asc") return a.price - b.price;
+      if (sortBy === "price-desc") return b.price - a.price;
+      return 0;
+    });
+
+  const clearFilters = () => {
+    setSelectedCategory("All");
+    setSelectedSize(null);
+    setPriceMax(500);
+    setSortBy("default");
+  };
+
+  const hasActiveFilters = selectedCategory !== "All" || selectedSize !== null || priceMax < 500 || sortBy !== "default";
+
+  const filterKey = `${selectedCategory}-${selectedSize}-${priceMax}-${sortBy}`;
 
   return (
     <div className="bg-background text-foreground min-h-screen">
+
       {/* Page Header */}
-      <section className="relative pt-32 pb-12 md:pb-16 border-b border-border/30">
+      <section className="relative pt-28 pb-10 border-b border-border/30 overflow-hidden">
+        {/* Red side accent */}
+        <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-primary to-transparent opacity-50" />
         <div className="container mx-auto px-6 md:px-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-xs uppercase tracking-[0.3em] text-primary mb-3">Collection</p>
-            <h1 className="font-sans text-4xl md:text-5xl font-bold uppercase tracking-tight">The Shop</h1>
-            <p className="text-muted-foreground mt-3 text-sm tracking-wide">{filtered.length} pieces</p>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-px bg-primary" />
+              <span className="text-primary text-[10px] uppercase tracking-[0.4em]">The Atelier</span>
+            </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h1 className="font-serif text-5xl md:text-6xl italic font-light leading-tight">
+                  The <span className="font-sans font-bold not-italic uppercase text-3xl md:text-4xl align-baseline">Collection</span>
+                </h1>
+              </div>
+              <div className="flex items-center gap-6">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={filtered.length}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-sm text-muted-foreground"
+                  >
+                    {filtered.length} {filtered.length === 1 ? "piece" : "pieces"}
+                  </motion.p>
+                </AnimatePresence>
+                {/* Sort Dropdown */}
+                <div className="relative">
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    className="appearance-none bg-transparent border border-border/50 text-xs uppercase tracking-[0.15em] text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors px-4 py-2.5 pr-8 focus:outline-none focus:border-primary/50 cursor-pointer"
+                  >
+                    <option value="default">Sort</option>
+                    <option value="price-asc">Price: Low</option>
+                    <option value="price-desc">Price: High</option>
+                  </select>
+                  <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground pointer-events-none" />
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
       <div className="container mx-auto px-6 md:px-12 py-10 md:py-14">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-14">
 
-          {/* Filter Toggle (mobile) */}
-          <div className="lg:hidden flex items-center justify-between mb-2">
+          {/* Mobile filter toggle */}
+          <div className="lg:hidden flex items-center justify-between">
             <button
               onClick={() => setFiltersOpen(!filtersOpen)}
-              className="flex items-center gap-2 text-xs uppercase tracking-widest border border-border/50 px-4 py-2.5 hover:border-foreground/30 transition-colors"
+              className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-border/50 px-4 py-2.5 hover:border-primary/50 hover:text-primary transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              {filtersOpen ? "Close Filters" : "Filters"}
+              {filtersOpen ? "Hide Filters" : "Filters"}
             </button>
-            {(selectedCategory !== "All" || selectedSize || priceMax < 500) && (
-              <button
-                onClick={() => { setSelectedCategory("All"); setSelectedSize(null); setPriceMax(500); }}
-                className="flex items-center gap-1 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X className="w-3.5 h-3.5" /> Clear
+            {hasActiveFilters && (
+              <button onClick={clearFilters} className="flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] text-primary hover:text-foreground transition-colors">
+                <X className="w-3.5 h-3.5" /> Clear All
               </button>
             )}
           </div>
 
-          {/* Sidebar Filters */}
+          {/* Sidebar */}
           <motion.aside
-            className={`lg:w-52 xl:w-60 shrink-0 ${filtersOpen ? "block" : "hidden lg:block"}`}
+            className={`lg:w-56 shrink-0 ${filtersOpen ? "block" : "hidden lg:block"}`}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="space-y-8">
+            <div className="space-y-10">
               {/* Category */}
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">Category</p>
-                <div className="space-y-2">
+                <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-5 pb-3 border-b border-border/30">Category</p>
+                <div className="space-y-1">
                   {CATEGORIES.map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`block text-sm tracking-wide transition-colors ${
+                      className={`flex items-center gap-3 w-full text-left py-2 text-sm transition-all ${
                         selectedCategory === cat
-                          ? "text-foreground font-medium"
+                          ? "text-primary font-medium"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      {selectedCategory === cat && <span className="text-primary mr-2">—</span>}
+                      <motion.span
+                        animate={{ width: selectedCategory === cat ? 16 : 0, opacity: selectedCategory === cat ? 1 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="block h-px bg-primary overflow-hidden"
+                      />
                       {cat}
                     </button>
                   ))}
@@ -102,29 +165,31 @@ export default function Shop() {
 
               {/* Size */}
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">Size</p>
+                <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-5 pb-3 border-b border-border/30">Size</p>
                 <div className="flex flex-wrap gap-2">
                   {SIZES.map((size) => (
-                    <button
+                    <motion.button
                       key={size}
                       onClick={() => setSelectedSize(selectedSize === size ? null : size)}
-                      className={`w-10 h-10 text-xs uppercase tracking-wider border transition-all ${
+                      className={`w-11 h-11 text-xs uppercase tracking-wider border transition-all ${
                         selectedSize === size
-                          ? "border-primary bg-primary/10 text-foreground"
-                          : "border-border/50 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border/50 text-muted-foreground hover:border-primary/40 hover:text-foreground"
                       }`}
+                      whileTap={{ scale: 0.92 }}
                     >
                       {size}
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               </div>
 
               {/* Price */}
               <div>
-                <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                  Max Price — <span className="text-foreground">${priceMax}</span>
-                </p>
+                <div className="flex justify-between items-baseline mb-5 pb-3 border-b border-border/30">
+                  <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground">Price</p>
+                  <span className="text-sm text-primary font-medium">${priceMax}</span>
+                </div>
                 <input
                   type="range"
                   min="100"
@@ -132,19 +197,19 @@ export default function Shop() {
                   step="25"
                   value={priceMax}
                   onChange={(e) => setPriceMax(Number(e.target.value))}
-                  className="w-full accent-primary"
+                  className="w-full accent-primary cursor-pointer"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                <div className="flex justify-between text-[10px] text-muted-foreground mt-2">
                   <span>$100</span>
                   <span>$500</span>
                 </div>
               </div>
 
-              {/* Clear (desktop) */}
-              {(selectedCategory !== "All" || selectedSize || priceMax < 500) && (
+              {/* Clear — desktop */}
+              {hasActiveFilters && (
                 <button
-                  onClick={() => { setSelectedCategory("All"); setSelectedSize(null); setPriceMax(500); }}
-                  className="hidden lg:flex items-center gap-1 text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                  onClick={clearFilters}
+                  className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary hover:text-foreground transition-colors"
                 >
                   <X className="w-3.5 h-3.5" /> Clear filters
                 </button>
@@ -152,89 +217,84 @@ export default function Shop() {
             </div>
           </motion.aside>
 
-          {/* Product Grid */}
-          <div className="flex-1" ref={ref}>
-            {filtered.length === 0 ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex flex-col items-center justify-center py-24 text-center"
-              >
-                <p className="text-muted-foreground text-sm uppercase tracking-widest mb-4">No pieces found</p>
-                <button
-                  onClick={() => { setSelectedCategory("All"); setSelectedSize(null); setPriceMax(500); }}
-                  className="text-xs uppercase tracking-widest text-foreground border-b border-primary"
+          {/* Grid */}
+          <div className="flex-1 min-h-[400px]">
+            <AnimatePresence mode="wait">
+              {filtered.length === 0 ? (
+                <motion.div
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex flex-col items-center justify-center py-32 text-center"
                 >
-                  Clear filters
-                </button>
-              </motion.div>
-            ) : (
-              <motion.div
-                initial="hidden"
-                animate={inView ? "visible" : "hidden"}
-                variants={stagger}
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-7"
-              >
-                {filtered.map((product: Product) => (
-                  <motion.div key={product.id} variants={fadeUp}>
-                    <Link href={`/product/${product.id}`}>
-                      <div className="group cursor-pointer">
-                        <div className="relative overflow-hidden aspect-[3/4] mb-4 bg-card">
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                          />
-                          <div className="absolute inset-0 bg-background/0 group-hover:bg-background/20 transition-colors duration-500" />
-                          <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] uppercase tracking-widest px-3 py-1.5">
-                              {product.category}
-                            </span>
-                          </div>
-                        </div>
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <h3 className="font-sans font-medium text-sm tracking-wide mb-1">{product.name}</h3>
-                            <div className="flex gap-1 flex-wrap">
-                              {product.sizes.slice(0, 4).map((s) => (
-                                <span key={s} className="text-[10px] text-muted-foreground">{s}</span>
-                              ))}
-                              {product.sizes.length > 4 && <span className="text-[10px] text-muted-foreground">+{product.sizes.length - 4}</span>}
+                  <div className="w-8 h-px bg-primary mx-auto mb-6" />
+                  <p className="text-muted-foreground text-sm uppercase tracking-[0.2em] mb-6">No pieces match your selection</p>
+                  <button onClick={clearFilters} className="text-xs uppercase tracking-[0.2em] text-primary border-b border-primary/40 pb-px hover:border-primary transition-colors">
+                    Reset filters
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={filterKey}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6"
+                >
+                  {filtered.map((product: Product, i) => (
+                    <motion.div
+                      key={product.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <Link href={`/product/${product.id}`}>
+                        <div className="group cursor-pointer">
+                          <div className="relative overflow-hidden aspect-[2/3] mb-4 bg-card">
+                            <img
+                              src={product.image}
+                              alt={product.name}
+                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                              style={{ filter: "brightness(0.9)" }}
+                            />
+                            {/* Red shimmer on hover */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                            {/* Tag */}
+                            {product.tag && (
+                              <div className="absolute top-3 left-3 bg-primary px-3 py-1">
+                                <span className="text-primary-foreground text-[9px] uppercase tracking-[0.3em]">{product.tag}</span>
+                              </div>
+                            )}
+
+                            {/* Hover overlay */}
+                            <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 p-4">
+                              <span className="block w-full text-center bg-foreground text-background text-[10px] uppercase tracking-[0.25em] py-3">
+                                View Piece
+                              </span>
                             </div>
                           </div>
-                          <p className="text-sm text-muted-foreground">${product.price}</p>
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <p className="text-[10px] uppercase tracking-[0.3em] text-primary mb-1">{product.category}</p>
+                              <h3 className="font-sans font-medium text-sm tracking-wide group-hover:text-primary/90 transition-colors">{product.name}</h3>
+                            </div>
+                            <span className="text-sm text-muted-foreground mt-1">${product.price}</span>
+                          </div>
                         </div>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
+                      </Link>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="py-10 md:py-14 border-t border-border/30 mt-8">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div>
-              <p className="font-sans text-lg font-bold tracking-[0.2em] uppercase mb-2">NOIR ATELIER</p>
-              <p className="text-xs text-muted-foreground tracking-wider">Designed with intent. Worn with identity.</p>
-            </div>
-            <nav className="flex flex-wrap gap-6 md:gap-8">
-              {[["Shop", "/shop"], ["About", "/about"]].map(([label, href]) => (
-                <Link key={href} href={href}>
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors cursor-pointer">{label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <div className="mt-8 pt-6 border-t border-border/30">
-            <p className="text-xs text-muted-foreground">&copy; {new Date().getFullYear()} NOIR Atelier. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

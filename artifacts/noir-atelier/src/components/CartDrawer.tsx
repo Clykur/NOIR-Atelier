@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ShoppingBag, Trash2, ArrowRight } from "lucide-react";
-import { Link } from "wouter";
+import { X, ShoppingBag, Trash2, ArrowRight, Diamond } from "lucide-react";
 import { useCart } from "./CartContext";
 
 export function CartDrawer() {
@@ -16,7 +15,7 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] bg-background/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] bg-background/70 backdrop-blur-md"
             onClick={() => setIsDrawerOpen(false)}
           />
 
@@ -25,17 +24,30 @@ export function CartDrawer() {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 280, damping: 30 }}
-            className="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-md bg-card border-l border-border/50 flex flex-col"
+            transition={{ type: "spring", stiffness: 300, damping: 32 }}
+            className="fixed right-0 top-0 bottom-0 z-[70] w-full max-w-[420px] bg-background border-l border-border/50 flex flex-col"
           >
+            {/* Red top accent */}
+            <div className="h-0.5 bg-primary w-full shrink-0" />
+
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-border/30">
+            <div className="flex items-center justify-between px-7 py-5 border-b border-border/30">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="w-4 h-4" />
-                <span className="text-xs uppercase tracking-widest font-medium">
-                  Your Cart
-                  {cartCount > 0 && <span className="ml-2 text-muted-foreground">({cartCount})</span>}
+                <span className="font-sans text-xs uppercase tracking-[0.3em] font-medium">
+                  Your Atelier
                 </span>
+                <AnimatePresence>
+                  {cartCount > 0 && (
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      className="text-[10px] bg-primary text-primary-foreground px-2 py-0.5 tracking-wider"
+                    >
+                      {cartCount}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </div>
               <button
                 onClick={() => setIsDrawerOpen(false)}
@@ -46,56 +58,56 @@ export function CartDrawer() {
             </div>
 
             {/* Items */}
-            <div className="flex-1 overflow-y-auto py-4">
+            <div className="flex-1 overflow-y-auto py-3">
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-center px-6">
-                  <ShoppingBag className="w-10 h-10 text-muted-foreground/30 mb-4" />
-                  <p className="text-sm text-muted-foreground uppercase tracking-widest mb-6">Your cart is empty</p>
+                <div className="flex flex-col items-center justify-center h-full text-center px-8">
+                  <ShoppingBag className="w-10 h-10 text-muted-foreground/20 mb-5" />
+                  <p className="text-xs text-muted-foreground uppercase tracking-[0.3em] mb-6">Your cart is empty</p>
                   <button
                     onClick={() => setIsDrawerOpen(false)}
-                    className="text-xs uppercase tracking-widest border-b border-primary pb-px"
+                    className="text-xs uppercase tracking-[0.2em] text-primary border-b border-primary/40 pb-px hover:border-primary transition-colors"
                   >
-                    Continue Shopping
+                    Discover the Collection
                   </button>
                 </div>
               ) : (
-                <div className="space-y-0 divide-y divide-border/30">
+                <div className="divide-y divide-border/25">
                   {items.map((item) => (
                     <motion.div
                       key={`${item.id}-${item.size}`}
                       layout
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="flex gap-4 px-6 py-5"
+                      exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+                      className="flex gap-4 px-7 py-5"
                     >
-                      <div className="w-16 h-20 bg-background/50 shrink-0 overflow-hidden">
-                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <div className="w-[60px] h-[80px] bg-card shrink-0 overflow-hidden">
+                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" style={{ filter: "brightness(0.9)" }} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="text-sm font-medium tracking-wide mb-0.5 truncate">{item.name}</h4>
-                        <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Size: {item.size}</p>
+                        <p className="text-[10px] text-primary uppercase tracking-[0.25em] mb-3">Size: {item.size}</p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <button
                               onClick={() => updateQuantity(item.id, item.size, item.quantity - 1)}
-                              className="w-7 h-7 border border-border/50 text-sm flex items-center justify-center hover:border-foreground/30 transition-colors"
+                              className="w-7 h-7 border border-border/50 text-sm flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all"
                             >
                               −
                             </button>
-                            <span className="text-sm w-4 text-center">{item.quantity}</span>
+                            <span className="text-sm w-4 text-center tabular-nums">{item.quantity}</span>
                             <button
                               onClick={() => updateQuantity(item.id, item.size, item.quantity + 1)}
-                              className="w-7 h-7 border border-border/50 text-sm flex items-center justify-center hover:border-foreground/30 transition-colors"
+                              className="w-7 h-7 border border-border/50 text-sm flex items-center justify-center hover:border-primary/50 hover:text-primary transition-all"
                             >
                               +
                             </button>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="text-sm text-muted-foreground">${item.price * item.quantity}</span>
+                            <span className="text-sm tabular-nums">${item.price * item.quantity}</span>
                             <button
                               onClick={() => removeItem(item.id, item.size)}
-                              className="text-muted-foreground hover:text-destructive transition-colors"
+                              className="text-muted-foreground hover:text-primary transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -110,22 +122,35 @@ export function CartDrawer() {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-border/30 px-6 py-6 space-y-4">
+              <div className="border-t border-border/30 px-7 py-6 space-y-5">
+                {/* Complimentary note */}
+                {cartTotal >= 300 && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-[10px] uppercase tracking-[0.25em] text-primary text-center"
+                  >
+                    <Diamond className="w-2.5 h-2.5 inline mr-1 fill-primary" />
+                    Complimentary shipping unlocked
+                  </motion.p>
+                )}
+
                 <div className="flex justify-between items-center">
-                  <span className="text-xs uppercase tracking-widest text-muted-foreground">Subtotal</span>
-                  <span className="font-medium text-base">${cartTotal}</span>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Subtotal</span>
+                  <span className="font-medium text-base tabular-nums">${cartTotal}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">Shipping and taxes calculated at checkout.</p>
+                <p className="text-[10px] text-muted-foreground leading-relaxed">Taxes and duties calculated at checkout.</p>
+
                 <motion.button
-                  className="w-full bg-foreground text-background py-4 text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-foreground/90 transition-colors"
+                  className="w-full bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.25em] flex items-center justify-center gap-3 hover:bg-primary/90 transition-colors"
                   whileTap={{ scale: 0.98 }}
                 >
-                  Checkout
-                  <ArrowRight className="w-4 h-4" />
+                  Proceed to Checkout
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </motion.button>
                 <button
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full text-center text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors py-1"
+                  className="w-full text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground transition-colors py-1"
                 >
                   Continue Shopping
                 </button>
