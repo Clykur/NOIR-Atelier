@@ -4,6 +4,17 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### NOIR Atelier (`artifacts/noir-atelier`)
+- **Type:** React + Vite frontend-only web app
+- **Preview path:** `/`
+- **Description:** Luxury premium streetwear e-commerce site
+- **Pages:** Home (landing), Shop (with filters), Product Detail, About, 404
+- **Features:** Cart drawer with context, framer-motion animations, Space Grotesk font, muted gold accent system
+- **Tech:** React, Vite, Tailwind CSS, Framer Motion, Wouter routing
+- **Data:** Fully static — 8 hardcoded products
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

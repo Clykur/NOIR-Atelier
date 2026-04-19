@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NOIR Atelier"
+version = "1.0.0"
+id = "artifacts/noir-atelier"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21359
+
+[services.development]
+run = "pnpm --filter @workspace/noir-atelier run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/noir-atelier", "run", "build" ]
+publicDir = "artifacts/noir-atelier/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21359"
+BASE_PATH = "/"

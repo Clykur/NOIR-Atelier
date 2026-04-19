@@ -1,0 +1,212 @@
+Build a high-end, premium niche e-commerce website using Next.js (App Router), Tailwind CSS, and Framer Motion.
+
+Goal:
+Create a visually stunning, brand-first e-commerce experience that feels like a luxury brand — not a generic Shopify store.
+Focus on storytelling, product experience, and mobile-first conversion.
+
+---
+
+BRAND CONCEPT:
+
+Brand Name:
+"NOIR Atelier"
+
+Category:
+Premium streetwear / lifestyle brand
+
+Tagline:
+"Designed with intent. Worn with identity."
+
+Tone:
+- Minimal
+- Confident
+- Cultural
+- Premium (no loud sales language)
+
+---
+
+DESIGN SYSTEM:
+
+- Colors:
+  Deep Black (#0A0A0A)
+  Soft White (#F9F9F9)
+  Neutral Gray (#A1A1AA)
+  Accent (muted gold or deep green)
+
+- Typography:
+  Headings: Space Grotesk / Sora
+  Body: Inter
+
+- Style:
+  - Editorial layout (magazine feel)
+  - Large visuals
+  - Clean spacing
+  - Minimal UI
+  - Smooth transitions
+  - No clutter
+
+---
+
+IMAGES:
+
+Use high-resolution images from Pexels:
+- Streetwear lifestyle shots
+- Close-up fabric textures
+- Urban environments
+- Model-based storytelling (not plain product shots)
+
+---
+
+WEBSITE STRUCTURE:
+
+1. HERO SECTION (FULL SCREEN)
+
+- Cinematic image or video
+- Headline:
+   "More than clothing. A statement."
+- Subtext:
+   "Crafted for those who move differently."
+- CTA:
+   "Explore Collection"
+
+---
+
+2. BRAND STORY (VERY IMPORTANT)
+
+Section title:
+"Our Philosophy"
+
+Content:
+"This is not fast fashion. Every piece is designed with intention — minimal, timeless, and built to last."
+
+Use editorial layout with image + text
+
+---
+
+3. FEATURED COLLECTION
+
+Grid layout:
+- Product cards (image-first)
+- Show:
+   Name
+   Price
+- Hover:
+   Image zoom / alternate view
+
+CTA:
+"Shop Now"
+
+---
+
+4. PRODUCT PAGE (HIGH-END UX)
+
+Each product:
+
+- Large image gallery
+- Zoom interaction
+- Clean layout
+
+Details:
+- Name
+- Price
+- Size selector
+- Short description (minimal, premium tone)
+
+CTA:
+"Add to Cart"
+
+Add:
+- “Only 5 left” (urgency)
+- Delivery info
+- Easy returns note
+
+---
+
+5. CATEGORY / SHOP PAGE
+
+- Filters:
+   Size
+   Price
+   Category
+
+- Clean grid layout
+
+---
+
+6. TESTIMONIAL / SOCIAL PROOF
+
+- Minimal quotes:
+   "Quality is insane."
+   "Feels premium the moment you wear it."
+
+---
+
+7. NEWSLETTER / COMMUNITY
+
+Section:
+"Join the circle"
+
+Text:
+"Early access. Limited drops. No noise."
+
+Input:
+Email
+
+CTA:
+"Join"
+
+---
+
+8. CART & CHECKOUT (SIMPLIFIED)
+
+- Slide-in cart
+- Clean layout
+- Quick checkout flow
+- Minimal steps
+
+---
+
+9. FOOTER
+
+- Minimal
+- Links:
+   Shop / About / Contact
+- Social icons
+
+---
+
+UX / CONVERSION FEATURES:
+
+- Mobile-first design (VERY IMPORTANT)
+- Sticky "Cart" icon
+- Fast interactions
+- Minimal friction checkout
+- CTA clarity
+
+---
+
+ANIMATIONS:
+
+- Smooth page transitions
+- Image hover zoom
+- Fade-in sections
+- Micro-interactions
+
+---
+
+TECH:
+
+- Next.js latest
+- Tailwind CSS
+- Framer Motion
+- Use next/image optimization
+- Component-based structure
+
+---
+
+OUTPUT:
+
+- Production-ready code
+- Premium, non-template feel
+- No unnecessary comments
+- Focus on brand experience + conversion
