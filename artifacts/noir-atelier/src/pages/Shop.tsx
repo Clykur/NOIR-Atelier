@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { SlidersHorizontal, X, ArrowRight, ChevronDown } from "lucide-react";
+import { SlidersHorizontal, X, ChevronDown } from "lucide-react";
 import { products, Product } from "@/lib/data";
+import { ProductCard } from "@/components/ProductCard";
 
 const CATEGORIES = ["All", "Outerwear", "Tops", "Bottoms"];
 const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -29,7 +30,7 @@ const Footer = () => (
 export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
-  const [priceMax, setPriceMax] = useState(500);
+  const [priceMax, setPriceMax] = useState(700);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortBy, setSortBy] = useState<"default" | "price-asc" | "price-desc">("default");
 
@@ -49,12 +50,11 @@ export default function Shop() {
   const clearFilters = () => {
     setSelectedCategory("All");
     setSelectedSize(null);
-    setPriceMax(500);
+    setPriceMax(700);
     setSortBy("default");
   };
 
-  const hasActiveFilters = selectedCategory !== "All" || selectedSize !== null || priceMax < 500 || sortBy !== "default";
-
+  const hasActiveFilters = selectedCategory !== "All" || selectedSize !== null || priceMax < 700 || sortBy !== "default";
   const filterKey = `${selectedCategory}-${selectedSize}-${priceMax}-${sortBy}`;
 
   return (
@@ -62,7 +62,6 @@ export default function Shop() {
 
       {/* Page Header */}
       <section className="relative pt-28 pb-10 border-b border-border/30 overflow-hidden">
-        {/* Red side accent */}
         <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-primary to-transparent opacity-50" />
         <div className="container mx-auto px-6 md:px-12">
           <motion.div
@@ -75,24 +74,21 @@ export default function Shop() {
               <span className="text-primary text-[10px] uppercase tracking-[0.4em]">The Atelier</span>
             </div>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div>
-                <h1 className="font-serif text-5xl md:text-6xl italic font-light leading-tight">
-                  The <span className="font-sans font-bold not-italic uppercase text-3xl md:text-4xl align-baseline">Collection</span>
-                </h1>
-              </div>
-              <div className="flex items-center gap-6">
+              <h1 className="font-serif text-5xl md:text-6xl italic font-light leading-tight">
+                The <span className="font-sans font-bold not-italic uppercase text-3xl md:text-4xl align-baseline">Collection</span>
+              </h1>
+              <div className="flex items-center gap-5">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={filtered.length}
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="text-sm text-muted-foreground"
+                    className="text-sm text-muted-foreground tabular-nums"
                   >
                     {filtered.length} {filtered.length === 1 ? "piece" : "pieces"}
                   </motion.p>
                 </AnimatePresence>
-                {/* Sort Dropdown */}
                 <div className="relative">
                   <select
                     value={sortBy}
@@ -116,13 +112,14 @@ export default function Shop() {
 
           {/* Mobile filter toggle */}
           <div className="lg:hidden flex items-center justify-between">
-            <button
+            <motion.button
               onClick={() => setFiltersOpen(!filtersOpen)}
               className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-border/50 px-4 py-2.5 hover:border-primary/50 hover:text-primary transition-colors"
+              whileTap={{ scale: 0.96 }}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {filtersOpen ? "Hide Filters" : "Filters"}
-            </button>
+            </motion.button>
             {hasActiveFilters && (
               <button onClick={clearFilters} className="flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] text-primary hover:text-foreground transition-colors">
                 <X className="w-3.5 h-3.5" /> Clear All
@@ -141,24 +138,32 @@ export default function Shop() {
               {/* Category */}
               <div>
                 <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-5 pb-3 border-b border-border/30">Category</p>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {CATEGORIES.map((cat) => (
-                    <button
+                    <motion.button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`flex items-center gap-3 w-full text-left py-2 text-sm transition-all ${
-                        selectedCategory === cat
-                          ? "text-primary font-medium"
-                          : "text-muted-foreground hover:text-foreground"
+                      className={`flex items-center gap-3 w-full text-left py-2.5 text-sm transition-all group ${
+                        selectedCategory === cat ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"
                       }`}
+                      whileHover={{ x: 4 }}
+                      transition={{ duration: 0.2 }}
                     >
                       <motion.span
+                        className="block h-px bg-primary overflow-hidden"
                         animate={{ width: selectedCategory === cat ? 16 : 0, opacity: selectedCategory === cat ? 1 : 0 }}
                         transition={{ duration: 0.3 }}
-                        className="block h-px bg-primary overflow-hidden"
                       />
                       {cat}
-                    </button>
+                      {selectedCategory === cat && (
+                        <motion.span
+                          layoutId="cat-count"
+                          className="ml-auto text-[10px] text-primary/60"
+                        >
+                          {products.filter(p => cat === "All" || p.category === cat).length}
+                        </motion.span>
+                      )}
+                    </motion.button>
                   ))}
                 </div>
               </div>
@@ -171,12 +176,13 @@ export default function Shop() {
                     <motion.button
                       key={size}
                       onClick={() => setSelectedSize(selectedSize === size ? null : size)}
-                      className={`w-11 h-11 text-xs uppercase tracking-wider border transition-all ${
+                      className={`w-11 h-11 text-xs uppercase tracking-wider border-2 transition-all ${
                         selectedSize === size
                           ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border/50 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                          : "border-border/50 text-muted-foreground hover:border-primary/50 hover:text-foreground"
                       }`}
-                      whileTap={{ scale: 0.92 }}
+                      whileTap={{ scale: 0.9 }}
+                      whileHover={{ borderColor: selectedSize === size ? undefined : "hsl(348 68% 45% / 0.5)" }}
                     >
                       {size}
                     </motion.button>
@@ -188,12 +194,22 @@ export default function Shop() {
               <div>
                 <div className="flex justify-between items-baseline mb-5 pb-3 border-b border-border/30">
                   <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground">Price</p>
-                  <span className="text-sm text-primary font-medium">${priceMax}</span>
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={priceMax}
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="text-sm text-primary font-medium tabular-nums"
+                    >
+                      ${priceMax}
+                    </motion.span>
+                  </AnimatePresence>
                 </div>
                 <input
                   type="range"
                   min="100"
-                  max="500"
+                  max="700"
                   step="25"
                   value={priceMax}
                   onChange={(e) => setPriceMax(Number(e.target.value))}
@@ -201,19 +217,25 @@ export default function Shop() {
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground mt-2">
                   <span>$100</span>
-                  <span>$500</span>
+                  <span>$700</span>
                 </div>
               </div>
 
-              {/* Clear — desktop */}
-              {hasActiveFilters && (
-                <button
-                  onClick={clearFilters}
-                  className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary hover:text-foreground transition-colors"
-                >
-                  <X className="w-3.5 h-3.5" /> Clear filters
-                </button>
-              )}
+              {/* Clear filters */}
+              <AnimatePresence>
+                {hasActiveFilters && (
+                  <motion.button
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    onClick={clearFilters}
+                    className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary hover:text-foreground transition-colors group"
+                  >
+                    <X className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform duration-300" />
+                    Clear filters
+                  </motion.button>
+                )}
+              </AnimatePresence>
             </div>
           </motion.aside>
 
@@ -240,52 +262,11 @@ export default function Shop() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 md:gap-6"
+                  transition={{ duration: 0.25 }}
+                  className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-5 gap-y-10 md:gap-x-6 md:gap-y-12"
                 >
                   {filtered.map((product: Product, i) => (
-                    <motion.div
-                      key={product.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <Link href={`/product/${product.id}`}>
-                        <div className="group cursor-pointer">
-                          <div className="relative overflow-hidden aspect-[2/3] mb-4 bg-card">
-                            <img
-                              src={product.image}
-                              alt={product.name}
-                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                              style={{ filter: "brightness(0.9)" }}
-                            />
-                            {/* Red shimmer on hover */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-primary/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                            {/* Tag */}
-                            {product.tag && (
-                              <div className="absolute top-3 left-3 bg-primary px-3 py-1">
-                                <span className="text-primary-foreground text-[9px] uppercase tracking-[0.3em]">{product.tag}</span>
-                              </div>
-                            )}
-
-                            {/* Hover overlay */}
-                            <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 p-4">
-                              <span className="block w-full text-center bg-foreground text-background text-[10px] uppercase tracking-[0.25em] py-3">
-                                View Piece
-                              </span>
-                            </div>
-                          </div>
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <p className="text-[10px] uppercase tracking-[0.3em] text-primary mb-1">{product.category}</p>
-                              <h3 className="font-sans font-medium text-sm tracking-wide group-hover:text-primary/90 transition-colors">{product.name}</h3>
-                            </div>
-                            <span className="text-sm text-muted-foreground mt-1">${product.price}</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </motion.div>
+                    <ProductCard key={product.id} product={product} index={i} />
                   ))}
                 </motion.div>
               )}

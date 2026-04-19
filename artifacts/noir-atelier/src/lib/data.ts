@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   name: string;
   price: number;
-  category: "Outerwear" | "Bottoms" | "Tops";
+  category: "Outerwear" | "Bottoms" | "Tops" | "Accessories";
   sizes: string[];
   image: string;
   images: string[];
@@ -112,5 +112,84 @@ export const products: Product[] = [
       "https://images.pexels.com/photos/2584269/pexels-photo-2584269.jpeg?auto=compress&cs=tinysrgb&w=1200",
     ],
     description: "Crisp cotton poplin. Concealed placket. Slightly oversized to be worn alone or layered.",
+  },
+  {
+    id: "p9",
+    name: "The Sovereign Trench",
+    price: 680,
+    category: "Outerwear",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    tag: "New",
+    image: "https://images.pexels.com/photos/769749/pexels-photo-769749.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/769749/pexels-photo-769749.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/842811/pexels-photo-842811.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Double-breasted trench in water-repellent wool-blend. Floor-length drama, structured shoulder. Presence without effort.",
+  },
+  {
+    id: "p10",
+    name: "Obsidian Tailored Short",
+    price: 195,
+    category: "Bottoms",
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    tag: "New",
+    image: "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/428340/pexels-photo-428340.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Cut from Japanese selvedge twill. High-waist, mid-thigh. Sharp front crease, clean lines.",
+  },
+  {
+    id: "p11",
+    name: "The Merino Layer",
+    price: 210,
+    category: "Tops",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    image: "https://images.pexels.com/photos/3622622/pexels-photo-3622622.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/3622622/pexels-photo-3622622.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Superfine 17.5 micron merino. Feather-light, breathable across all climates. The invisible layer.",
+  },
+  {
+    id: "p12",
+    name: "Ghost Windbreaker",
+    price: 375,
+    category: "Outerwear",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tag: "Limited",
+    image: "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/3622608/pexels-photo-3622608.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Ultra-packable ripstop nylon. Heat-sealed seams. Folds into its own chest pocket. Disappears when not needed.",
+  },
+  {
+    id: "p13",
+    name: "Contour Ribbed Top",
+    price: 160,
+    category: "Tops",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    tag: "New",
+    image: "https://images.pexels.com/photos/5699518/pexels-photo-5699518.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/5699518/pexels-photo-5699518.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Second-skin ribbed jersey. Elongated crop, scoop back. Architectural without trying.",
+  },
+  {
+    id: "p14",
+    name: "Pleated Utility Trouser",
+    price: 295,
+    category: "Bottoms",
+    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    image: "https://images.pexels.com/photos/4210863/pexels-photo-4210863.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    images: [
+      "https://images.pexels.com/photos/4210863/pexels-photo-4210863.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    ],
+    description: "Triple-pleat construction. Tapered at the ankle. Matte gabardine that holds its shape indefinitely.",
   },
 ];
