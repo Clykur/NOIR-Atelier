@@ -1,9 +1,7 @@
 {
   "version": 2,
-  "buildCommand": "pnpm --filter @workspace/noir-atelier... run build",
-  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
   "framework": "vite",
-  "outputDirectory": "dist",
-  "rootDirectory": "artifacts/noir-atelier"
+  "outputDirectory": "dist"
 }
-
